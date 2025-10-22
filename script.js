@@ -30,3 +30,50 @@ const idezetek = [
     { "idezet": "Ne hagyd, hogy a megélhetés iránti törekvés megakadályozzon abban, hogy életet élj.", "szerzo": "John Wooden" },
     { "idezet": "Az életed akkor javul, ha te is fejlődsz.", "szerzo": "Brian Tracy" }
 ];
+
+document.addEventListener("DOMContentLoaded", function() {
+    const quoteDisplay = document.getElementById("quote-display").getElementsByTagName("p")[0];
+    const prevButton = document.getElementById("buttons").getElementsByTagName("button")[0];
+    const favButton = document.getElementById("buttons").getElementsByTagName("button")[1];
+    const nextButton = document.getElementById("buttons").getElementsByTagName("button")[2];
+    const favoritesDisplay = document.getElementById("favorites").getElementsByTagName("p")[0];
+
+    let currentIndex = 0;
+    let avilableQuotes = [...idezetek];
+    let favorites = [];
+
+    function updateQuote() {
+        const currentQuote = avilableQuotes[currentIndex];
+        quoteDisplay.textContent = `"${currentQuote.idezet}" - ${currentQuote.szerzo}`;
+    }
+
+    prevButton.addEventListener("click", function() {
+        currentIndex = (currentIndex - 1 + avilableQuotes.length) % avilableQuotes.length;
+        updateQuote();
+    });
+
+    nextButton.addEventListener("click", function() {
+        currentIndex = (currentIndex + 1) % avilableQuotes.length;
+        updateQuote();
+    });
+
+    favButton.addEventListener("click", function() {
+        const currentQuote = avilableQuotes[currentIndex];
+        if (!favorites.includes(currentQuote)) {
+            favorites.push(currentQuote);
+            avilableQuotes.splice(currentIndex, 1);
+            updateFavorites();
+        }
+    });
+
+    function updateFavorites() {
+        favoritesDisplay.innerHTML = "";
+        favorites.forEach(function(quote) {
+            const p = document.createElement("p");
+            p.textContent = `"${quote.idezet}" - ${quote.szerzo}`;
+            favoritesDisplay.appendChild(p);
+        }
+    )};
+    
+    updateQuote();
+});
