@@ -39,27 +39,29 @@ document.addEventListener("DOMContentLoaded", function() {
     const favoritesDisplay = document.getElementById("favorites").getElementsByTagName("p")[0];
 
     let currentIndex = 0;
+    let avilableQuotes = [...idezetek];
     let favorites = [];
 
     function updateQuote() {
-        const currentQuote = idezetek[currentIndex];
+        const currentQuote = avilableQuotes[currentIndex];
         quoteDisplay.textContent = `"${currentQuote.idezet}" - ${currentQuote.szerzo}`;
     }
 
     prevButton.addEventListener("click", function() {
-        currentIndex = (currentIndex - 1 + idezetek.length) % idezetek.length;
+        currentIndex = (currentIndex - 1 + avilableQuotes.length) % avilableQuotes.length;
         updateQuote();
     });
 
     nextButton.addEventListener("click", function() {
-        currentIndex = (currentIndex + 1) % idezetek.length;
+        currentIndex = (currentIndex + 1) % avilableQuotes.length;
         updateQuote();
     });
 
     favButton.addEventListener("click", function() {
-        const currentQuote = idezetek[currentIndex];
+        const currentQuote = avilableQuotes[currentIndex];
         if (!favorites.includes(currentQuote)) {
             favorites.push(currentQuote);
+            avilableQuotes.splice(currentIndex, 1);
             updateFavorites();
         }
     });
@@ -71,7 +73,7 @@ document.addEventListener("DOMContentLoaded", function() {
             p.textContent = `"${quote.idezet}" - ${quote.szerzo}`;
             favoritesDisplay.appendChild(p);
         }
-    );
-    }
+    )};
+    
     updateQuote();
 });
